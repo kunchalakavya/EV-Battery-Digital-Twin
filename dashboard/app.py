@@ -39,7 +39,10 @@ dataset_name = st.sidebar.selectbox(
 
 
 # Explainability artifacts (precomputed; dashboard does not rerun SHAP/LIME)
-PROJECT_PATH = os.path.abspath(os.path.join(DASHBOARD_DIR, ".."))
+PROJECT_PATH = os.environ.get(
+    "BATTERY_PROJECT_PATH",
+    os.path.abspath(os.path.join(DASHBOARD_DIR, ".."))
+)
 
 
 def _read_xai_csv(relative_path):
