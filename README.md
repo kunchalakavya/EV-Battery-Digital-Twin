@@ -84,7 +84,8 @@ EV-Battery-Digital-Twin/
 │   ├── NASA/
 │   ├── Oxford/
 │   ├── CALCE/
-│   └── Cross_Dataset/
+│   ├── Cross_Dataset/
+│   └── NASA_SoH_LOBO/
 ├── saved_models/
 ├── data/
 ├── README.md
