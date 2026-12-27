@@ -58,7 +58,7 @@ def render_nasa_xai():
         "therefore this chart must not be interpreted as an explanation of either deployed model."
     )
     with st.expander("View NASA incremental SHAP results", expanded=False):
-        xai = _read_xai_csv("results/nasa_incremental_shap_lstm_soc.csv")
+        xai = _read_xai_csv("results/NASA/nasa_incremental_shap_lstm_soc.csv")
         if xai is None:
             st.info("NASA SHAP results file was not found.")
             return
@@ -95,8 +95,8 @@ def render_oxford_xai():
     st.divider()
     st.header("Explainability — Oxford SoH (GRU)")
     with st.expander("View global SHAP and local LIME explanations", expanded=False):
-        shap_df = _read_xai_csv("results/oxford_shap_gru_soh.csv")
-        lime_df = _read_xai_csv("results/oxford_lime_gru_soh.csv")
+        shap_df = _read_xai_csv("results/Oxford/oxford_shap_gru_soh.csv")
+        lime_df = _read_xai_csv("results/Oxford/oxford_lime_gru_soh.csv")
         if shap_df is not None and {"Feature", "Mean_Absolute_SHAP"}.issubset(shap_df.columns):
             shap_plot = shap_df.sort_values("Mean_Absolute_SHAP", ascending=True)
             fig_shap = px.bar(
@@ -135,7 +135,7 @@ def render_oxford_xai():
         else:
             st.info("Oxford LIME results are unavailable or have an unexpected format.")
 
-        metadata_path = os.path.join(PROJECT_PATH, "results/oxford_lime_gru_soh_metadata.json")
+        metadata_path = os.path.join(PROJECT_PATH, "results/Oxford/oxford_lime_gru_soh_metadata.json")
         if os.path.isfile(metadata_path):
             import json
             with open(metadata_path, "r", encoding="utf-8") as f:
