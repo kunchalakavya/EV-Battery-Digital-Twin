@@ -1,0 +1,33 @@
+{
+    "experiment": "NASA-Oxford Cross-Dataset SoH Prediction",
+    "features_used": [
+        "voltage_mean",
+        "voltage_min",
+        "voltage_max",
+        "temperature_mean",
+        "temperature_max",
+        "discharge_duration"
+    ],
+    "NASA_to_OXFORD": {
+        "model": "ExtraTreesRegressor",
+        "MAE": 3.794264,
+        "RMSE": 4.596401,
+        "R2": 0.547947,
+        "baseline_MAE": 5.786398,
+        "baseline_RMSE": 6.873446,
+        "baseline_R2": -0.010887
+    },
+    "OXFORD_to_NASA": {
+        "model": "GradientBoostingRegressor",
+        "MAE": 8.889041,
+        "RMSE": 13.580861,
+        "R2": -0.495474,
+        "baseline_MAE": 9.545367,
+        "baseline_RMSE": 11.128379,
+        "baseline_R2": -0.004125
+    },
+    "NASA_to_OXFORD_batteries_beating_baseline": 8,
+    "OXFORD_to_NASA_batteries": 12,
+    "validation_method": "4-fold GroupKFold",
+    "note": "Cross-dataset generalization is asymmetric due to domain differences."
+}

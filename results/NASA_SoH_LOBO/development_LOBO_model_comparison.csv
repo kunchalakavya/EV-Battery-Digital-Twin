@@ -1,0 +1,8 @@
+model,development_LOBO_macro_MAE
+ExtraTrees,1.9507586105719064
+RandomForest,2.001907006200507
+HistGradientBoosting,2.1086014634028127
+GradientBoosting,2.1419647545060605
+LinearRegression,3.1062381954162124
+SVR,3.108491758703258
+TrainMeanBaseline,9.974155967928027

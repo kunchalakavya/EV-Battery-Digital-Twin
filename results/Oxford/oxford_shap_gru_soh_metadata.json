@@ -1,0 +1,20 @@
+{
+  "dataset": "Oxford",
+  "target": "SoH",
+  "model": "GRU",
+  "background_samples": 20,
+  "explained_test_samples": 10,
+  "features": [
+    "voltage_mean",
+    "voltage_min",
+    "voltage_max",
+    "temperature_mean",
+    "temperature_max",
+    "discharge_duration"
+  ],
+  "test_mae": 0.21168905844732377,
+  "test_rmse": 0.2680935282458916,
+  "test_r2": 0.9984438387134016,
+  "method": "Kernel SHAP",
+  "nsamples": 100
+}

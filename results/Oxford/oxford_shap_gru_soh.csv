@@ -1,0 +1,7 @@
+Feature,Mean_Absolute_SHAP
+discharge_duration,0.176646208157142
+voltage_max,0.011523478820919999
+temperature_max,0.004717140980064873
+voltage_min,0.0023607188885410575
+voltage_mean,0.0015085174416502333
+temperature_mean,0.0007667709862192442

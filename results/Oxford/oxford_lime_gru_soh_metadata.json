@@ -1,0 +1,18 @@
+{
+  "dataset": "Oxford",
+  "target": "SoH",
+  "model": "GRU",
+  "method": "LIME",
+  "explained_test_index": 0,
+  "actual_soh": 101.03943455998288,
+  "predicted_soh": 100.3211669921875,
+  "features": [
+    "voltage_mean",
+    "voltage_min",
+    "voltage_max",
+    "temperature_mean",
+    "temperature_max",
+    "discharge_duration"
+  ],
+  "num_samples": 1000
+}

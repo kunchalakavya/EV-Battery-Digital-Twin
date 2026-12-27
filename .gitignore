@@ -1,0 +1,17 @@
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.env
+*.log
+
+# Private datasets
+data/raw/
+data/processed/
+data/CALCE/
+
+# Local model artifacts; selected models can be added separately
+saved_models/
+
+# Temporary files
+.DS_Store
+Thumbs.db
