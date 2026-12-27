@@ -94,6 +94,25 @@ The tracked notebook copies have their execution counts and cell outputs
 cleared. They contain the code, but a clean runtime execution must be
 verified separately in Google Colab using the required dataset files.
 
+## Reproducibility and Local Verification
+
+Large or private data files and trained model/scaler binaries are not committed to
+Git. The processed datasets are accessed through the configured Google Drive
+read-only service account. The trained models and scalers must be obtained from
+authorized project storage and placed in the expected `saved_models/` structure
+before running inference. Do not commit service-account keys or secrets.
+
+The dashboard source was syntax-checked and exercised in Google Colab with
+Streamlit AppTest for all three dataset branches:
+- NASA, including held-out battery B0025.
+- Oxford, including held-out battery Cell8.
+- CALCE, including battery CS2_35.
+
+These are local integration checks. The hosted application has not been deployed
+or production-validated. The tracked notebook copies have cleared cell outputs;
+they should be treated as source notebooks, not proof of a clean end-to-end
+training run.
+
 ## Installation
 
 Install the dependencies:
