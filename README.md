@@ -66,7 +66,8 @@ a universally transferable model.
 
 Feature importance indicates predictive contribution, not causality.
 
-## Project Structure
+## Project Structure 
+```text
 
 EV-Battery-Digital-Twin/
 ├── notebooks/
@@ -88,6 +89,7 @@ EV-Battery-Digital-Twin/
 ├── data/
 ├── README.md
 ├── requirements.txt
+...
 └── .gitignore
 ```
 
