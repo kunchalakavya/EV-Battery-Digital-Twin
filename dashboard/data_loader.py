@@ -1,41 +1,102 @@
-
 import os
+import tempfile
+
 import pandas as pd
+import streamlit as st
 
-PROJECT_PATH = os.environ.get("BATTERY_PROJECT_PATH", os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
+from google.oauth2.service_account import Credentials
+from googleapiclient.discovery import build
+from googleapiclient.http import MediaIoBaseDownload
+from googleapiclient.errors import HttpError
 
-PROCESSED_PATH = os.path.join(
-    PROJECT_PATH, "data", "processed"
-)
 
-CALCE_PATH = os.path.join(
-    PROJECT_PATH, "data", "CALCE", "processed"
-)
+DATASET_FILE_IDS = {
+    "NASA": "129etIB_iGkY8uGWHOht7iB0hyzX1whsz",
+    "Oxford": "10NhEPlr7isC1mXFmqPpmC-YpmbF0lt9n",
+    "CALCE": "1Esw0euzqnjvH-T4tpNkeBH5LOFIR0V_g"
+}
+
+
+@st.cache_resource
+def get_drive_service():
+
+    credentials_info = dict(
+        st.secrets["gcp_service_account"]
+    )
+
+    credentials = Credentials.from_service_account_info(
+        credentials_info,
+        scopes=["https://www.googleapis.com/auth/drive.readonly"]
+    )
+
+    return build(
+        "drive",
+        "v3",
+        credentials=credentials,
+        cache_discovery=False
+    )
+
+
+@st.cache_resource(show_spinner="Loading battery dataset...")
+def load_drive_csv(file_id):
+
+    service = get_drive_service()
+
+    request = service.files().get_media(
+        fileId=file_id
+    )
+
+    temp_path = None
+
+    try:
+        with tempfile.NamedTemporaryFile(
+            suffix=".csv",
+            delete=False
+        ) as temp_file:
+
+            temp_path = temp_file.name
+
+            downloader = MediaIoBaseDownload(
+                temp_file,
+                request,
+                chunksize=8 * 1024 * 1024
+            )
+
+            done = False
+
+            while not done:
+                status, done = downloader.next_chunk()
+
+        dataframe = pd.read_csv(temp_path)
+
+        return dataframe
+
+    except HttpError as error:
+        raise RuntimeError(
+            "Google Drive could not provide this dataset. "
+            "Check the file ID and service account Viewer access."
+        ) from error
+
+    finally:
+        if temp_path and os.path.exists(temp_path):
+            os.remove(temp_path)
 
 
 def load_dataset(dataset_name):
 
-    if dataset_name == "NASA":
-        filename = "nasa_clean_final.csv"
-
-    elif dataset_name == "Oxford":
-        filename = "oxford_clean_final.csv"
-
-    else:
+    if dataset_name not in ["NASA", "Oxford"]:
         raise ValueError("Unknown dataset")
 
-    path = os.path.join(PROCESSED_PATH, filename)
-
-    return pd.read_csv(path)
+    return load_drive_csv(
+        DATASET_FILE_IDS[dataset_name]
+    )
 
 
 def load_calce_dataset():
 
-    path = os.path.join(
-        CALCE_PATH, "CALCE_charging_features.csv"
+    return load_drive_csv(
+        DATASET_FILE_IDS["CALCE"]
     )
-
-    return pd.read_csv(path)
 
 
 def get_battery_list(df):

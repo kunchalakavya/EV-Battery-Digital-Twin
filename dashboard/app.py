@@ -39,7 +39,7 @@ dataset_name = st.sidebar.selectbox(
 
 
 # Explainability artifacts (precomputed; dashboard does not rerun SHAP/LIME)
-PROJECT_PATH = os.environ.get("BATTERY_PROJECT_PATH", os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
+PROJECT_PATH = os.path.abspath(os.path.join(DASHBOARD_DIR, ".."))
 
 
 def _read_xai_csv(relative_path):
@@ -177,11 +177,7 @@ if dataset_name == "CALCE":
     @st.cache_data(show_spinner=False)
     def load_calce_dashboard_data():
 
-        cycle_path = os.path.join(
-            PROJECT_PATH,
-            "data", "CALCE", "processed",
-            "CALCE_cycle_level_SoH.csv"
-        )
+        cycle_df = load_calce_dataset()
 
         prediction_path = os.path.join(
             PROJECT_PATH,
@@ -189,7 +185,6 @@ if dataset_name == "CALCE":
             "CALCE_LOBO_predictions.csv"
         )
 
-        cycle_df = pd.read_csv(cycle_path)
         prediction_df = pd.read_csv(prediction_path)
 
         return cycle_df, prediction_df
