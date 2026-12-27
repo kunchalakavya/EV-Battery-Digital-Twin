@@ -101,11 +101,11 @@ requires the authorized datasets and model artifacts.
 
 ## Reproducibility and Local Verification
 
-Large or private data files and trained model/scaler binaries are not committed to
-Git. The processed datasets are accessed through the configured Google Drive
-read-only service account. The trained models and scalers must be obtained from
-authorized project storage and placed in the expected `saved_models/` structure
-before running inference. Do not commit service-account keys or secrets.
+Raw or private dataset files are not committed to Git. Selected trained
+models and scaler artifacts are included in the repository under
+`saved_models/` and `data/processed/`. The processed datasets are accessed
+through the configured Google Drive read-only service account.
+Do not commit service-account keys or secrets.
 
 The dashboard source was syntax-checked and exercised in Google Colab with
 Streamlit AppTest for all three dataset branches:
