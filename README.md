@@ -9,9 +9,9 @@ and State of Health (SoH) using NASA, Oxford and CALCE battery datasets.
 - Battery SoH prediction using deep learning and ensemble learning.
 - NASA, Oxford and CALCE dataset analysis.
 - Leave-One-Battery-Out (LOBO) evaluation.
+- NASA–Oxford cross-dataset SoH transfer experiments.
 - Interactive Streamlit dashboard.
 - Explainable AI using SHAP, LIME and feature importance.
-- Cross-dataset experimentation.
 
 ## Datasets
 
@@ -19,8 +19,10 @@ and State of Health (SoH) using NASA, Oxford and CALCE battery datasets.
 2. Oxford Battery Dataset
 3. CALCE Battery Dataset
 
-Dataset files are not included in this repository. Obtain them from their
-respective sources and place them in the documented project directories.
+Dataset files are not included in this repository. The dashboard currently
+retrieves the configured processed CSV datasets from Google Drive using a
+read-only service account. Keep credentials in Streamlit Secrets or a local
+secrets file that is excluded from Git.
 
 ## Model Results
 
@@ -39,9 +41,26 @@ holdout containing 28 cycles.
 CALCE SoH is a capacity-based proxy. Results from different datasets
 and test protocols should not be directly ranked against each other.
 
+## Cross-Dataset SoH Transfer
+
+The cross-dataset experiment trains on the complete source dataset and tests
+on the separate target dataset, without target-domain fine-tuning. The
+within-dataset 4-fold GroupKFold evaluation is a separate experiment and is
+not the validation protocol for these transfer metrics.
+
+| Transfer direction | Model | MAE (%) | RMSE (%) | R2 | Batteries better than baseline by MAE |
+|---|---|---:|---:|---:|---:|
+| NASA to Oxford | Extra Trees | 3.7943 | 4.5964 | 0.5479 | 8 of 8 |
+| Oxford to NASA | Gradient Boosting | 8.8890 | 13.5809 | -0.4955 | 8 of 12 |
+
+Transfer is asymmetric. Oxford-to-NASA has a negative aggregate R2,
+so these results show limited cross-dataset generalization rather than
+a universally transferable model.
+
 ## Explainable AI
 
 - NASA: Incremental SHAP results for an earlier LSTM SoC experiment.
+  This is not an explanation of the deployed NASA GRU SoC or Extra Trees SoH.
 - Oxford: Kernel SHAP and LIME for GRU SoH.
 - CALCE: Extra Trees feature importance.
 
@@ -49,23 +68,31 @@ Feature importance indicates predictive contribution, not causality.
 
 ## Project Structure
 
+```text
 EV-Battery-Digital-Twin/
-|
-|-- notebooks/
-|   |-- 01_NASA_pipeline.ipynb
-|   |-- 02_Oxford_pipeline.ipynb
-|   |-- 03_CALCE_pipeline.ipynb
-|
-|-- dashboard/
-|   |-- app.py
-|   |-- data_loader.py
-|   |-- model_predictor.py
-|
-|-- results/
-|-- cross_dataset_experiment/
-|-- README.md
-|-- requirements.txt
-|-- .gitignore
+├── notebooks/
+│   ├── 01_NASA_pipeline.ipynb
+│   ├── 02_Oxford_pipeline.ipynb
+│   └── 03_CALCE_pipeline.ipynb
+├── dashboard/
+│   ├── app.py
+│   ├── data_loader.py
+│   └── model_predictor.py
+├── results/
+│   ├── NASA/
+│   ├── Oxford/
+│   ├── CALCE/
+│   └── Cross_Dataset/
+├── saved_models/
+├── data/
+├── README.md
+├── requirements.txt
+└── .gitignore
+```
+
+The tracked notebook copies have their execution counts and cell outputs
+cleared. They contain the code, but a clean runtime execution must be
+verified separately in Google Colab using the required dataset files.
 
 ## Installation
 
@@ -82,16 +109,22 @@ Then run:
 
     streamlit run dashboard/app.py
 
-Required datasets, trained models and scaler files must be provided
-separately before running the complete dashboard.
+Required model and scaler artifacts must be available in the project
+directories. Dataset access also requires the configured Google Drive
+service-account credentials.
 
 ## Limitations
 
 - NASA SoH performance varies across held-out batteries.
 - The NASA B0025 holdout has a narrow SoH range.
+- The current NASA SHAP artifact explains an earlier LSTM experiment,
+  not the deployed GRU/Extra Trees models.
 - CALCE SoH is derived from discharge capacity.
 - CALCE currently supports cycle-level SoH, not SoC prediction.
-- Cross-dataset performance depends on dataset characteristics.
+- Cross-dataset performance depends on dataset characteristics and is
+  asymmetric in the current NASA–Oxford experiment.
+- The project is a laboratory cell-level prototype, not an EV pack
+  controller or a field-validated battery management system.
 
 ## Technologies
 
