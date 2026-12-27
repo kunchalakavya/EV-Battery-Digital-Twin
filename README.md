@@ -119,8 +119,8 @@ Streamlit AppTest for all three dataset branches:
 - Oxford, including held-out battery Cell8.
 - CALCE, including battery CS2_35.
 
-These are local integration checks. The hosted application has not been deployed
-or production-validated. The tracked notebooks preserve cleaned outputs and
+These are local integration checks. The hosted Streamlit application has been
+deployed, but it has not been production-validated. The tracked notebooks preserve cleaned outputs and
 passed the structural integrity audit; this is not proof of a fresh end-to-end
 training run.
 
