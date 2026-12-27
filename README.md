@@ -90,9 +90,11 @@ EV-Battery-Digital-Twin/
 └── .gitignore
 ```
 
-The tracked notebook copies have their execution counts and cell outputs
-cleared. They contain the code, but a clean runtime execution must be
-verified separately in Google Colab using the required dataset files.
+The five tracked notebook copies preserve their cleaned execution outputs.
+They passed a notebook integrity audit confirming unique cell IDs, no saved
+error outputs, and no detected credential patterns. This structural audit does
+not by itself prove a fresh end-to-end execution; rerunning the pipelines
+requires the authorized datasets and model artifacts.
 
 ## Reproducibility and Local Verification
 
@@ -109,8 +111,8 @@ Streamlit AppTest for all three dataset branches:
 - CALCE, including battery CS2_35.
 
 These are local integration checks. The hosted application has not been deployed
-or production-validated. The tracked notebook copies have cleared cell outputs;
-they should be treated as source notebooks, not proof of a clean end-to-end
+or production-validated. The tracked notebooks preserve cleaned outputs and
+passed the structural integrity audit; this is not proof of a fresh end-to-end
 training run.
 
 ## Installation
