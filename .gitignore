@@ -2,7 +2,20 @@ __pycache__/
 *.py[cod]
 .ipynb_checkpoints/
 .env
+.env.*
+!.env.example
 *.log
+
+# Streamlit and local credentials — never commit secrets
+.streamlit/secrets.toml
+secrets.toml
+streamlit_secrets.toml
+*service-account*.json
+*service_account*.json
+client_secret*.json
+credentials*.json
+*.pem
+*.key
 
 # Private datasets
 data/raw/
