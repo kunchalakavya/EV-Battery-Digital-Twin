@@ -1,33 +1,36 @@
 {
-    "experiment": "NASA-Oxford Cross-Dataset SoH Prediction",
-    "features_used": [
-        "voltage_mean",
-        "voltage_min",
-        "voltage_max",
-        "temperature_mean",
-        "temperature_max",
-        "discharge_duration"
-    ],
-    "NASA_to_OXFORD": {
-        "model": "ExtraTreesRegressor",
-        "MAE": 3.794264,
-        "RMSE": 4.596401,
-        "R2": 0.547947,
-        "baseline_MAE": 5.786398,
-        "baseline_RMSE": 6.873446,
-        "baseline_R2": -0.010887
-    },
-    "OXFORD_to_NASA": {
-        "model": "GradientBoostingRegressor",
-        "MAE": 8.889041,
-        "RMSE": 13.580861,
-        "R2": -0.495474,
-        "baseline_MAE": 9.545367,
-        "baseline_RMSE": 11.128379,
-        "baseline_R2": -0.004125
-    },
-    "NASA_to_OXFORD_batteries_beating_baseline": 8,
-    "OXFORD_to_NASA_batteries": 12,
-    "validation_method": "4-fold GroupKFold",
-    "note": "Cross-dataset generalization is asymmetric due to domain differences."
+  "experiment": "NASA-Oxford Cross-Dataset SoH Prediction",
+  "features_used": [
+    "voltage_mean",
+    "voltage_min",
+    "voltage_max",
+    "temperature_mean",
+    "temperature_max",
+    "discharge_duration"
+  ],
+  "cross_dataset_protocol": "For each direction, train on the complete source dataset and evaluate on the separate target dataset without target-domain fine-tuning.",
+  "within_dataset_validation_method": "Separate 4-fold GroupKFold grouped by battery_id was used for within-dataset model comparison; it is not the cross-dataset transfer test protocol.",
+  "NASA_to_OXFORD": {
+    "model": "ExtraTreesRegressor",
+    "MAE": 3.794264,
+    "RMSE": 4.596401,
+    "R2": 0.547947,
+    "baseline_MAE": 5.786398,
+    "baseline_RMSE": 6.873446,
+    "baseline_R2": -0.010887,
+    "target_batteries_beating_baseline_by_MAE": 8,
+    "target_batteries_tested": 8
+  },
+  "OXFORD_to_NASA": {
+    "model": "GradientBoostingRegressor",
+    "MAE": 8.889041,
+    "RMSE": 13.580861,
+    "R2": -0.495474,
+    "baseline_MAE": 9.545367,
+    "baseline_RMSE": 11.128379,
+    "baseline_R2": -0.004125,
+    "target_batteries_beating_baseline_by_MAE": 8,
+    "target_batteries_tested": 12
+  },
+  "note": "Transfer performance is asymmetric. NASA-to-Oxford improves over the mean baseline on all eight target cells. Oxford-to-NASA has a negative aggregate R2 and only eight of twelve target batteries beat the baseline by MAE, so cross-dataset generalization is limited and must not be described as uniformly successful."
 }
