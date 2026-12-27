@@ -83,12 +83,12 @@ def render_nasa_xai():
             markers=True,
             title="NASA incremental SHAP magnitudes — LSTM SoC experiment"
         )
-        st.plotly_chart(fig, use_container_width=True)
+        st.plotly_chart(fig, width='stretch')
         st.caption(
             "Values show stored feature attribution magnitudes at seven checkpoints. "
             "They describe that LSTM experiment, not the current GRU/Extra Trees predictions."
         )
-        st.dataframe(xai, use_container_width=True, hide_index=True)
+        st.dataframe(xai, width='stretch', hide_index=True)
 
 
 def render_oxford_xai():
@@ -106,12 +106,12 @@ def render_oxford_xai():
                 orientation="h",
                 title="Oxford GRU SoH — Global mean absolute SHAP"
             )
-            st.plotly_chart(fig_shap, use_container_width=True)
+            st.plotly_chart(fig_shap, width='stretch')
             st.caption(
                 "Kernel SHAP summary based on 20 background samples and 10 explained test samples. "
                 "Mean absolute SHAP indicates attribution magnitude, not direction or causation."
             )
-            st.dataframe(shap_df, use_container_width=True, hide_index=True)
+            st.dataframe(shap_df, width='stretch', hide_index=True)
         else:
             st.info("Oxford SHAP results are unavailable or have an unexpected format.")
 
@@ -126,12 +126,12 @@ def render_oxford_xai():
                 title="Oxford GRU SoH — LIME local contributions"
             )
             fig_lime.add_vline(x=0, line_dash="dash")
-            st.plotly_chart(fig_lime, use_container_width=True)
+            st.plotly_chart(fig_lime, width='stretch')
             st.caption(
                 "LIME explains one test example (test index 0) using 1,000 perturbed samples. "
                 "Positive/negative signs indicate local contribution direction for that example only."
             )
-            st.dataframe(lime_df, use_container_width=True, hide_index=True)
+            st.dataframe(lime_df, width='stretch', hide_index=True)
         else:
             st.info("Oxford LIME results are unavailable or have an unexpected format.")
 
@@ -162,12 +162,12 @@ def render_calce_xai():
             orientation="h",
             title="CALCE Extra Trees — Top 15 feature importances"
         )
-        st.plotly_chart(fig, use_container_width=True)
+        st.plotly_chart(fig, width='stretch')
         st.caption(
             "These are model-based predictive importance scores, not causal effects. "
             "Cycle identifiers and charge-duration features can encode battery ageing or protocol progression."
         )
-        st.dataframe(importance_df.sort_values("Importance", ascending=False), use_container_width=True, hide_index=True)
+        st.dataframe(importance_df.sort_values("Importance", ascending=False), width='stretch', hide_index=True)
 
 
 if dataset_name == "CALCE":
@@ -296,7 +296,7 @@ if dataset_name == "CALCE":
 
         st.plotly_chart(
             fig_history,
-            use_container_width=True
+            width='stretch'
         )
 
         st.divider()
@@ -324,7 +324,7 @@ if dataset_name == "CALCE":
 
         st.plotly_chart(
             fig_prediction,
-            use_container_width=True
+            width='stretch'
         )
 
         st.markdown("### Held-Out Test Results — " + battery_id)
@@ -357,7 +357,7 @@ if dataset_name == "CALCE":
 
         st.dataframe(
             battery_cycles[display_columns],
-            use_container_width=True,
+            width='stretch',
             hide_index=True
         )
 
@@ -437,7 +437,7 @@ else:
             title="Historical Battery State of Charge"
         )
         fig.update_yaxes(title="SoC (%)")
-        st.plotly_chart(fig, use_container_width=True)
+        st.plotly_chart(fig, width='stretch')
 
     with tab2:
         fig = px.line(
@@ -447,7 +447,7 @@ else:
             title="Historical Battery State of Health"
         )
         fig.update_yaxes(title="SoH (%)")
-        st.plotly_chart(fig, use_container_width=True)
+        st.plotly_chart(fig, width='stretch')
 
     with tab3:
         fig = px.line(
@@ -457,7 +457,7 @@ else:
             title="Average Battery Temperature"
         )
         fig.update_yaxes(title="Temperature (°C)")
-        st.plotly_chart(fig, use_container_width=True)
+        st.plotly_chart(fig, width='stretch')
 
     # AI prediction section
     st.divider()
@@ -498,7 +498,7 @@ else:
                     title="Actual vs Predicted SoC (Cycle Average)"
                 )
 
-                st.plotly_chart(fig_soc, use_container_width=True)
+                st.plotly_chart(fig_soc, width='stretch')
             else:
                 st.warning("No SoC predictions are available for this battery.")
 
@@ -524,7 +524,7 @@ else:
                     title="Actual vs Predicted SoH"
                 )
 
-                st.plotly_chart(fig_soh, use_container_width=True)
+                st.plotly_chart(fig_soh, width='stretch')
             else:
                 st.warning("No SoH predictions are available for this battery.")
 
@@ -622,7 +622,7 @@ else:
                     title="Oxford Actual vs Predicted SoC"
                 )
 
-                st.plotly_chart(fig_soc, use_container_width=True)
+                st.plotly_chart(fig_soc, width='stretch')
             else:
                 st.warning("No Oxford SoC predictions are available.")
 
@@ -641,7 +641,7 @@ else:
                     title="Oxford Actual vs Predicted SoH"
                 )
 
-                st.plotly_chart(fig_soh, use_container_width=True)
+                st.plotly_chart(fig_soh, width='stretch')
             else:
                 st.warning("No Oxford SoH predictions are available.")
 
@@ -742,7 +742,7 @@ else:
 
     st.dataframe(
         comparison_data,
-        use_container_width=True,
+        width='stretch',
         hide_index=True
     )
 
@@ -759,5 +759,5 @@ else:
 
     st.dataframe(
         cycle_data,
-        use_container_width=True
+        width='stretch'
     )
