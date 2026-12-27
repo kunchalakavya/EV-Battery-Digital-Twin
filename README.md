@@ -68,12 +68,13 @@ Feature importance indicates predictive contribution, not causality.
 
 ## Project Structure
 
-```text
 EV-Battery-Digital-Twin/
 ├── notebooks/
 │   ├── 01_NASA_pipeline.ipynb
 │   ├── 02_Oxford_pipeline.ipynb
-│   └── 03_CALCE_pipeline.ipynb
+│   ├── 03_CALCE_pipeline.ipynb
+│   ├── 03_Oxford_Transformer_Evaluation.ipynb
+│   └── NASA_SoH_LOBO_Validation.ipynb
 ├── dashboard/
 │   ├── app.py
 │   ├── data_loader.py
