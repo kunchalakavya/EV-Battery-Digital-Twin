@@ -88,6 +88,11 @@ EV-Battery-Digital-Twin/
 │   └── NASA_SoH_LOBO/
 ├── saved_models/
 ├── data/
+├── EV-Battery-Digital-Twin-Models/
+│   ├── README.md
+│   ├── data/
+│   │   └── processed/
+│   └── saved_models/
 ├── README.md
 ├── requirements.txt
 ...
